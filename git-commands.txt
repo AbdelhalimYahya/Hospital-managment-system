@@ -1,0 +1,50 @@
+# Initialize a new Git repository
+git init
+
+# Clone an existing repository
+git clone <repository_url>
+
+# Check the status of files in the working directory
+git status
+
+# Add a file to the staging area (track changes)
+git add <file>  # Add a specific file
+git add .        # Add all files
+
+# Commit changes with a message
+git commit -m "Commit message"
+
+# View commit history
+git log
+
+# Create a new branch
+git branch <branch_name>
+
+# Switch branches
+git checkout <branch_name>  # Older method
+git switch <branch_name>    # Newer method
+
+# Merge a branch into the current branch
+git checkout main
+git merge <branch_name>
+
+# Add a remote repository
+git remote add origin <repository_url>
+
+# Push changes to a remote repository
+git push origin <branch_name>
+
+# Pull the latest changes from a remote repository
+git pull origin <branch_name>
+
+# Unstage a file (remove it from staging without deleting changes)
+git reset <file>
+
+# Discard local changes to a file
+git checkout -- <file>
+
+# Revert a commit (create a new commit that undoes a previous commit)
+git revert <commit_hash>
+
+# Reset commits (DANGEROUS: removes commits permanently)
+git reset --hard <commit_hash>

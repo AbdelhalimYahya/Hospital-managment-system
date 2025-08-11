@@ -1,0 +1,68 @@
+@startuml
+
+' Class Diagram
+abstract class Employee {
+  - emp_id: int
+  - name: str
+  - role: str
+  + get_details(): str
+  + get_id(): int
+  + get_name(): str
+}
+
+class Doctor {
+  - specialization: str
+  + prescribe(patient, details): Prescription
+  + get_details(): str
+}
+
+class DataEntry {
+  + search_record(table_name, record_id): str
+  + add_record(table_name, data): str
+  + delete_record(table_name, record_id): str
+  + print_prescription(prescription_id): str
+  + get_details(): str
+}
+
+class Manager {
+  + get_details(): str
+}
+
+class Patient {
+  - patient_id: int
+  - name: str
+  - age: int
+  - prescriptions: list
+  + add_prescription(prescription): void
+  + get_details(): str
+}
+
+class Prescription {
+  - prescription_id: str
+  - doctor: Doctor
+  - patient: Patient
+  - details: str
+  - timestamp: datetime
+  + get_id(): str
+}
+
+class PrescriptionFactory {
+  + create_prescription(doctor, patient, details): Prescription
+}
+
+class HospitalDatabase {
+  + add_record(table_name, data): str
+  + search_record(table_name, record_id): str
+  + delete_record(table_name, record_id): str
+  + add_prescription(prescription): void
+  + get_prescription(prescription_id): Prescription
+}
+
+Employee <|-- Doctor
+Employee <|-- DataEntry
+Employee <|-- Manager
+Patient *-- Prescription
+Doctor --> Prescription : prescribes
+DataEntry --> HospitalDatabase : manages records
+
+@enduml
